@@ -1,0 +1,253 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+.Invoices {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.Invoices .header {
+  height: 60px;
+  min-height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.Invoices .header h4 {
+  color: #1f2937;
+  font-size: 1.2rem;
+}
+
+.Invoices .container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 0;
+}
+
+.Invoices .page {
+  width: 200px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.Invoices .page p,
+.Invoices .link-pr,
+.Invoices .link-da,
+.Invoices.link-em {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+.Invoices .link-da {
+  color: #64748b !important;
+  border-left: none !important;
+}
+.Invoices .link-in {
+  color: #3b82f6 !important;
+  border-left: 4px solid #3b82f6 !important;
+}
+
+.Invoices .data {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.Invoices .total,
+.Invoices .paid,
+.Invoices .pending {
+  flex: 1;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.Invoices .data .total {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+.Invoices .data .paid {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+.Invoices .data .pending {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.Invoices .data h4 {
+  font-size: 19px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+.Invoices .data i {
+  font-size: 23px;
+}
+.Invoices .data span {
+  font-size: 20px;
+}
+.Invoices .search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.Invoices .search input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  color: #334155;
+  font-size: 0.95rem;
+  background: #f9fafb;
+}
+
+.Invoices .search input::placeholder {
+  color: #94a3b8;
+}
+
+.Invoices .search button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.Invoices .search button:hover {
+  background: #2563eb;
+}
+
+.table-container {
+  width: 100%;
+  max-height: 400px; /* ارتفاع ثابت للscroll */
+  overflow: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Scrollbar ناعم */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background-color: rgba(107, 114, 128, 0.5);
+  border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(107, 114, 128, 0.8);
+}
+
+.invoices-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px; /* لضمان scroll أفقي عند الشاشات الصغيرة */
+}
+
+.invoices-table th,
+.invoices-table td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.invoices-table thead {
+  background-color: #f3f4f6;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.invoices-table tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+  transition: background 0.3s;
+}
+
+.invoices-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Status colors */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.status.paid {
+  width: auto;
+  height: auto;
+  color: #16a34a;
+}
+
+.status.pending {
+  width: auto;
+  height: auto;
+  color: #f59e0b; /* برتقالي */
+}
+
+/* Buttons */
+.edit-btn,
+.delete-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  margin-right: 5px;
+}
+
+.edit-btn {
+  background-color: #3b82f6;
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: #2563eb;
+}
+
+.delete-btn {
+  background-color: #ef4444;
+  color: #fff;
+}
+
+.delete-btn:hover {
+  background-color: #dc2626;
+}

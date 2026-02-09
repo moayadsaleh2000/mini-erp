@@ -1,0 +1,253 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+.Product {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.Product .header {
+  height: 60px;
+  min-height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.Product .header h4 {
+  color: #1f2937;
+  font-size: 1.2rem;
+}
+
+.Product .container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 0;
+}
+
+.Product .page {
+  width: 200px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.Product .page p,
+.Product .link-in,
+.Product .link-pr,
+.Product .link-da,
+.Product.link-em {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+.Product .link-da {
+  color: #64748b !important;
+  border-left: none !important;
+}
+.Product .link-pr {
+  color: #3b82f6 !important;
+  border-left: 4px solid #3b82f6;
+}
+
+.Product .data {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.Product .total,
+.Product .low,
+.Product .out-of {
+  flex: 1;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.Product .total {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+.Product .low {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+}
+.Product .out-of {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.Product .data h4 {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+.Product h4 {
+  font-size: 20px !important;
+}
+.Product h4 i {
+  font-size: 26px !important;
+}
+.Product h5 {
+  font-size: 16px !important;
+}
+.Product .search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.Product .search input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  color: #334155;
+  font-size: 0.95rem;
+  background: #f9fafb;
+}
+
+.Product .search input::placeholder {
+  color: #94a3b8;
+}
+
+.Product .search button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.Product .search button:hover {
+  background: #2563eb;
+}
+
+.table-container {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: auto;
+  max-height: 400px;
+}
+
+.table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.products-table th,
+.products-table td {
+  padding: 12px 15px;
+  text-align: left;
+}
+
+.products-table th {
+  background-color: #f3f4f6;
+  color: #1f2937;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.products-table tr:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.products-table .stock {
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.products-table .stock.in {
+  display: block;
+  background-color: #10b981;
+  height: auto;
+  width: 90px !important;
+  display: flex;
+  justify-content: center;
+}
+
+.products-table .stock.low {
+  background-color: #f59e0b;
+  height: auto;
+  width: 90px;
+}
+
+.products-table .stock.out {
+  background-color: #ef4444;
+  height: auto;
+  width: 84px !important;
+}
+
+.products-table td i {
+  cursor: pointer;
+  margin-right: 10px;
+  font-size: 18px;
+  color: #64748b;
+  transition: 0.3s;
+}
+
+.products-table td i.edit:hover {
+  color: #3b82f6;
+}
+
+.products-table td i.delete:hover {
+  color: #ef4444;
+}

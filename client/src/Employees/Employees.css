@@ -1,0 +1,306 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+.Employees {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f2f5;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.Employees .header {
+  height: 60px;
+  min-height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.Employees .header h4 {
+  color: #1f2937;
+  font-size: 1.2rem;
+}
+
+.Employees .container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  padding: 0;
+}
+
+.Employees .page {
+  width: 200px;
+  background-color: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.Employees .page p,
+.Employees .link-in,
+.Employees .link-pr,
+.Employees .link-da,
+.Employees .link-em {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #64748b;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 0.95rem;
+  transition: 0.3s;
+}
+.Employees .link-da {
+  background-color: #eff6ff;
+  color: #64748b !important;
+  font-weight: bold;
+  border-left: none !important;
+}
+.Employees .link-em {
+  background-color: #eff6ff;
+  color: #3b82f6;
+  font-weight: bold;
+  border-left: 4px solid #3b82f6;
+}
+
+.Employees .container-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.Employees .data {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.Employees .total,
+.Employees .active,
+.Employees .inactive {
+  flex: 1;
+  height: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.Employees .total {
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+.Employees .active {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+.Employees .inactive {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.Employees .data h4 {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-bottom: 5px;
+}
+.Employees .data span {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* شريط البحث */
+.Employees .search {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.Employees .search input {
+  width: 70%;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  outline: none;
+  color: #334155;
+  font-size: 0.95rem;
+  background: #f9fafb;
+}
+
+.Employees .search input::placeholder {
+  color: #94a3b8;
+}
+
+.Employees .search button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.Employees .search button:hover {
+  background: #2563eb;
+}
+
+/* الجدول */
+.Employees .table {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+  border: 1px solid #e2e8f0;
+}
+
+/* تصميم السكرول أنيق */
+.Employees .table::-webkit-scrollbar {
+  width: 8px;
+}
+
+.Employees .table::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.Employees .table::-webkit-scrollbar-thumb {
+  background-color: #94a3b8;
+  border-radius: 8px;
+  border: 2px solid #f1f5f9;
+}
+
+/* الجدول نفسه */
+.Employees table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.Employees th {
+  position: sticky;
+  top: 0;
+  background: #f8fafc;
+  padding: 12px;
+  text-align: left;
+  color: #64748b;
+  font-size: 0.85rem;
+  border-bottom: 2px solid #f1f5f9;
+  z-index: 5;
+}
+
+.Employees td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+/* Hover على الصفوف */
+.Employees tbody tr:hover {
+  background-color: #f1f5f9;
+  transition: 0.3s;
+}
+
+/* الـ Status Badges */
+.Employees .active-status {
+  color: #059669;
+  background: #ecfdf5;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.Employees .inactive-status {
+  color: #dc2626;
+  background: #fef2f2;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* عمود الأكشن */
+.Employees .action-btn {
+  display: flex;
+  gap: 8px;
+}
+
+.Employees .action-btn button {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.Employees .action-btn .edit {
+  background: #3b82f6 !important;
+  color: white;
+}
+
+.Employees .action-btn .edit:hover {
+  background: #2563eb;
+}
+
+.Employees .action-btn .delete {
+  background: #ef4444;
+  color: white;
+}
+
+.Employees .action-btn .delete:hover {
+  background: #dc2626;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  width: 300px;
+  background-color: #f9f9f9;
+}
+
+form input,
+form select {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+}
+
+form button[type="submit"] {
+  background-color: #4caf50;
+  color: white;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+form button[type="submit"]:hover {
+  background-color: #45a049;
+}

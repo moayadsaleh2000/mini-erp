@@ -1,0 +1,175 @@
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f0f2f5;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.Dashboard {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.Dashboard .header {
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.profile a:first-child {
+  background: #eff6ff;
+  color: #3b82f6;
+}
+
+.profile a:last-child {
+  background: #fef2f2;
+  color: #ef4444;
+}
+
+.profile a:hover {
+  opacity: 0.8;
+  transform: translateY(-1px);
+}
+
+.container {
+  display: flex;
+  width: 1100px !important;
+  margin: 0 !important;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+  padding: 0 !important;
+}
+
+.page {
+  background-color: #ffffff;
+  width: 200px;
+  height: 100%;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.page p,
+.link-in,
+.link-pr,
+.link-da,
+.link-em {
+  padding: 15px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #64748b;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link-da {
+  background: #f8fafc;
+  color: #3b82f6 !important;
+  font-weight: bold;
+  border-left: 4px solid #3b82f6;
+}
+
+/* محتوى اليمين */
+.body {
+  margin-left: 9px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 20px;
+  overflow: hidden; /* منع أي scroll */
+}
+
+/* كروت الإحصائيات */
+.castration {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.emp,
+.pro,
+.inv,
+.reve {
+  flex: 1;
+  height: 100px;
+  border-radius: 12px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.emp {
+  background: #10b981;
+}
+.pro {
+  background: #3b82f6;
+}
+.inv {
+  background: #f59e0b;
+}
+.reve {
+  background: #ef4444;
+}
+
+/* الجدول */
+.table {
+  flex: 1; /* يأخذ كل المساحة الباقية بعد الكروت */
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  overflow: hidden; /* إزالة أي scroll */
+  display: flex;
+  flex-direction: column;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  height: 100%; /* الجدول يملأ الحاوية */
+}
+
+th {
+  background: #f8fafc;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #eee;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #f9f9f9;
+}
