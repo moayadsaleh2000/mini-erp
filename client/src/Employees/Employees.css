@@ -16,6 +16,8 @@
 }
 
 .Employees .header {
+  display: flex;
+  justify-content: space-between;
   height: 60px;
   min-height: 60px;
   background-color: #ffffff;
@@ -29,6 +31,16 @@
 .Employees .header h4 {
   color: #1f2937;
   font-size: 1.2rem;
+}
+.Employees .header button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .Employees .container {
@@ -45,6 +57,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  gap: 28px;
 }
 
 .Employees .page p,
@@ -61,7 +74,7 @@
   transition: 0.3s;
 }
 .Employees .link-da {
-  background-color: #eff6ff;
+  background-color: #eff6ff !important;
   color: #64748b !important;
   font-weight: bold;
   border-left: none !important;
@@ -123,49 +136,10 @@
   font-weight: bold;
 }
 
-/* شريط البحث */
-.Employees .search {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-shrink: 0;
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-}
-
-.Employees .search input {
-  width: 70%;
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  outline: none;
-  color: #334155;
-  font-size: 0.95rem;
-  background: #f9fafb;
-}
-
-.Employees .search input::placeholder {
-  color: #94a3b8;
-}
-
-.Employees .search button {
-  background: #3b82f6;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
-}
-
 .Employees .search button:hover {
   background: #2563eb;
 }
 
-/* الجدول */
 .Employees .table {
   flex: 1;
   background: white;
@@ -303,4 +277,53 @@ form button[type="submit"] {
 
 form button[type="submit"]:hover {
   background-color: #45a049;
+}
+
+.swal2-popup {
+  width: 420px !important;
+  border-radius: 16px !important;
+  padding: 28px !important;
+  font-family: Arial, sans-serif;
+}
+
+.swal2-html-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+}
+
+.swal2-input,
+.swal2-select {
+  width: 100% !important;
+  margin: 4px 0 !important;
+  padding: 12px !important;
+
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+
+  font-size: 14px !important;
+  box-sizing: border-box;
+}
+
+.swal2-input::placeholder {
+  color: #94a3b8;
+}
+
+.swal2-input:focus,
+.swal2-select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+.swal2-confirm {
+  background-color: #3b82f6 !important;
+  border-radius: 10px !important;
+}
+
+.swal2-cancel {
+  border-radius: 10px !important;
 }

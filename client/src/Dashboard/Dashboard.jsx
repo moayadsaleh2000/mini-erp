@@ -1,3 +1,4 @@
+// src/Dashboard/Dashboard.jsx
 import "./Dashboard.css";
 import DashboardChart from "./DashboardChart";
 import { Link } from "react-router-dom";
@@ -8,16 +9,17 @@ export default function Dashboard() {
   const [products, setProducts] = useState([]);
   const [invoices, setInvoices] = useState([]);
 
+  // جلب الفواتير
   useEffect(() => {
     fetch("http://localhost:3000/invoices")
       .then((res) => res.json())
       .then((data) => {
-        console.log("Invoices data:", data);
         if (Array.isArray(data)) setInvoices(data);
       })
       .catch((err) => console.error("Error fetching invoices:", err));
   }, []);
 
+  // جلب الموظفين
   useEffect(() => {
     fetch("http://localhost:3000/employees")
       .then((res) => res.json())
@@ -27,6 +29,7 @@ export default function Dashboard() {
       .catch((err) => console.error("Error fetching employees:", err));
   }, []);
 
+  // جلب المنتجات
   useEffect(() => {
     fetch("http://localhost:3000/products")
       .then((res) => res.json())
@@ -45,6 +48,11 @@ export default function Dashboard() {
     0,
   );
 
+  const logout = () => {
+    localStorage.removeItem("loggedIn");
+    window.location.href = "/login";
+  };
+
   return (
     <div className="Dashboard">
       <div className="header">
@@ -52,13 +60,13 @@ export default function Dashboard() {
           <h3>NovaTech</h3>
         </div>
         <div className="profile">
-          <a href="#" className="a1">
+          <span className="a1">
             <i className="bi bi-person fs-5 me-2"></i>
             Profile
-          </a>
-          <a href="#" className="a2">
+          </span>
+          <button className="a2" onClick={logout}>
             Logout
-          </a>
+          </button>
         </div>
       </div>
 
@@ -76,8 +84,6 @@ export default function Dashboard() {
           <Link className="link-in" to="/invoices">
             Invoices
           </Link>
-          <p>Reports</p>
-          <p>Users</p>
         </div>
 
         <div className="body">

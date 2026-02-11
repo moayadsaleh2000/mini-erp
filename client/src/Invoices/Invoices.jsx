@@ -114,6 +114,7 @@ export default function Invoices() {
     <div className="Invoices">
       <div className="header">
         <h4>Invoices Management</h4>
+        <button onClick={handleAddInvoice}>+ Add Invoice</button>
       </div>
       <div className="container">
         <div className="page">
@@ -129,8 +130,6 @@ export default function Invoices() {
           <Link className="link-in" to="/invoices">
             Invoices
           </Link>
-          <p>Reports</p>
-          <p>Users</p>
         </div>
         <div className="body">
           <div className="data">
@@ -144,15 +143,11 @@ export default function Invoices() {
               <h4>Pending</h4> <span>{pending}</span>
             </div>
           </div>
-          <div className="search">
-            <input type="text" placeholder="Search..." />
-            <button onClick={handleAddInvoice}>+ Add Invoice</button>
-          </div>
           <div className="table-container">
             <table className="invoices-table">
               <thead>
                 <tr>
-                  <th>#</th> {/* ترقيم مسلسل */}
+                  <th>#</th>
                   <th>Client</th>
                   <th>Date</th>
                   <th>Amount</th>
@@ -163,7 +158,7 @@ export default function Invoices() {
               <tbody>
                 {invoices.map((inv, index) => (
                   <tr key={inv.id}>
-                    <td>{index + 1}</td> {/* حل مشكلة الترتيب شكلياً */}
+                    <td>{index + 1}</td>
                     <td>{inv.client}</td>
                     <td>{inv.date}</td>
                     <td>${inv.amount}</td>

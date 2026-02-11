@@ -128,6 +128,7 @@ export default function Employees() {
     <div className="Employees">
       <div className="header">
         <h4>Employees Management</h4>
+        <button onClick={handleAddEmployee}>+ Add Employee</button>
       </div>
       <div className="container">
         <div className="page">
@@ -143,8 +144,6 @@ export default function Employees() {
           <Link className="link-in" to="/invoices">
             Invoices
           </Link>
-          <p>Reports</p>
-          <p>Users</p>
         </div>
 
         <div className="container-right">
@@ -168,12 +167,6 @@ export default function Employees() {
               <span>{inactiveEmployees}</span>
             </div>
           </div>
-
-          <div className="search">
-            <input type="text" placeholder="Search employee..." />
-            <button onClick={handleAddEmployee}>+ Add Employee</button>
-          </div>
-
           <div className="table">
             <table>
               <thead>

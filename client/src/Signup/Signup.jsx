@@ -1,42 +1,78 @@
 import "./Signup.css";
-import { Link, useNavigate } from "react-router-dom"; // <-- أضف useNavigate
 import { useState } from "react";
+import Swal from "sweetalert2";
 
 export default function Signup() {
-  const navigate = useNavigate(); // <-- مهم
   const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
   const handleSignup = () => {
-    if (!username || !email || !password || !confirmPassword) {
-      alert("Please fill all fields");
+    const cleanUsername = username.trim();
+    const cleanEmail = email.trim();
+
+    if (!cleanUsername || !cleanEmail || !password || !confirmPassword) {
+      Swal.fire({
+        icon: "warning",
+        title: "Oops...",
+        text: "Please fill all fields",
+        confirmButtonColor: "#4f46e5",
+      });
       return;
     }
 
     if (password !== confirmPassword) {
-      alert("Passwords do not match");
+      Swal.fire({
+        icon: "error",
+        title: "Password mismatch",
+        text: "Passwords do not match",
+        confirmButtonColor: "#ef4444",
+      });
       return;
     }
 
     const users = JSON.parse(localStorage.getItem("users") || "[]");
 
-    if (users.find((u) => u.username === username)) {
-      alert("Username already exists");
+    if (users.find((u) => u.username === cleanUsername)) {
+      Swal.fire({
+        icon: "error",
+        title: "Username exists",
+        text: "This username is already taken",
+        confirmButtonColor: "#ef4444",
+      });
       return;
     }
 
-    if (users.find((u) => u.email === email)) {
-      alert("Email already exists");
+    if (users.find((u) => u.email === cleanEmail)) {
+      Swal.fire({
+        icon: "error",
+        title: "Email exists",
+        text: "This email is already registered",
+        confirmButtonColor: "#ef4444",
+      });
       return;
     }
 
-    users.push({ username, email, password });
+    // 🔒 تشفير الباسوورد قبل التخزين
+    const encryptedPassword = btoa(password);
+
+    users.push({
+      username: cleanUsername,
+      email: cleanEmail,
+      password: encryptedPassword,
+    });
+
     localStorage.setItem("users", JSON.stringify(users));
 
-    alert("Account created successfully!");
-    navigate("/login"); // بعد التسجيل يروح للصفحة Login
+    Swal.fire({
+      icon: "success",
+      title: "Account created!",
+      text: `Welcome ${cleanUsername}`,
+      confirmButtonColor: "#4f46e5",
+    }).then(() => {
+      window.location.href = "/login";
+    });
   };
 
   return (
@@ -73,9 +109,9 @@ export default function Signup() {
       </div>
       <div className="tail">
         <span>Already have an account?</span>
-        <Link className="link" to="/login">
+        <a className="link" href="/login">
           Login
-        </Link>
+        </a>
       </div>
     </div>
   );

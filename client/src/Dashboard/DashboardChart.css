@@ -1,7 +1,53 @@
-.chart-small {
+.dashboard-combined-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
   width: 100%;
-  height: 350px;
-  background: white;
+  background-color: white;
   padding: 20px;
-  border-radius: 12px;
+  border-radius: 10px;
+}
+
+.chart-section {
+  width: 100%;
+  padding: 10px;
+}
+
+.chart-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* أهم جزء: الارتفاع يجب أن يكون محدداً بالبيكسل */
+.chart-holder {
+  width: 100%;
+  height: 250px; /* هذا سيجعل الرسم يظهر فوراً */
+  min-height: 250px;
+}
+
+.divider {
+  border: 0;
+  border-top: 1px solid #f1f5f9;
+  margin: 10px 0;
+}
+
+.loading-state {
+  text-align: center;
+  padding: 50px;
+  font-weight: bold;
+  color: #64748b;
+}
+
+/* لجعل الرسمين بجانب بعضهما في الشاشات الكبيرة */
+@media (min-width: 900px) {
+  .dashboard-combined-container {
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  .chart-section {
+    width: 45%;
+  }
 }

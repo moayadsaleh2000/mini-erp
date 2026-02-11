@@ -29,35 +29,37 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   z-index: 10;
 }
+.Dashboard .header .company-name h3 {
+  color: #64748b;
+  font-size: 30px;
+}
 
-.profile {
+.Dashboard .header .profile {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 17px;
 }
 
-.profile a {
-  text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 8px 14px;
-  border-radius: 8px;
-  transition: 0.3s;
-}
-
-.profile a:first-child {
+.Dashboard .header .profile span {
+  display: flex;
+  justify-content: center;
   background: #eff6ff;
   color: #3b82f6;
+  font-size: 20px;
+  padding: 5px;
+  border-radius: 7px;
+  width: auto;
 }
 
-.profile a:last-child {
-  background: #fef2f2;
+.profile .a2 {
+  display: flex;
+  justify-content: center;
+  background: #eff6ff;
   color: #ef4444;
-}
-
-.profile a:hover {
-  opacity: 0.8;
-  transform: translateY(-1px);
+  font-size: 20px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  width: auto;
 }
 
 .container {
@@ -77,6 +79,7 @@ body {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
+  gap: 28px;
 }
 
 .page p,

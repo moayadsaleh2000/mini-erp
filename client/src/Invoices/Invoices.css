@@ -17,6 +17,8 @@
 }
 
 .Invoices .header {
+  display: flex;
+  justify-content: space-between;
   height: 60px;
   min-height: 60px;
   background-color: #ffffff;
@@ -30,6 +32,16 @@
 .Invoices .header h4 {
   color: #1f2937;
   font-size: 1.2rem;
+}
+.Invoices .header button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
 .Invoices .container {
@@ -110,42 +122,6 @@
 .Invoices .data span {
   font-size: 20px;
 }
-.Invoices .search {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  flex-shrink: 0;
-  background: white;
-  padding: 12px;
-  border-radius: 10px;
-}
-
-.Invoices .search input {
-  width: 70%;
-  padding: 10px;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  outline: none;
-  color: #334155;
-  font-size: 0.95rem;
-  background: #f9fafb;
-}
-
-.Invoices .search input::placeholder {
-  color: #94a3b8;
-}
-
-.Invoices .search button {
-  background: #3b82f6;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: 0.3s;
-}
 
 .Invoices .search button:hover {
   background: #2563eb;
@@ -153,13 +129,12 @@
 
 .table-container {
   width: 100%;
-  max-height: 400px; /* ارتفاع ثابت للscroll */
+  max-height: 400px;
   overflow: auto;
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
 }
 
-/* Scrollbar ناعم */
 .table-container::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -177,7 +152,7 @@
 .invoices-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 700px; /* لضمان scroll أفقي عند الشاشات الصغيرة */
+  min-width: 700px;
 }
 
 .invoices-table th,
@@ -203,7 +178,6 @@
   background-color: #f9fafb;
 }
 
-/* Status colors */
 .status {
   display: flex;
   align-items: center;
@@ -220,10 +194,9 @@
 .status.pending {
   width: auto;
   height: auto;
-  color: #f59e0b; /* برتقالي */
+  color: #f59e0b;
 }
 
-/* Buttons */
 .edit-btn,
 .delete-btn {
   padding: 5px 10px;
@@ -250,4 +223,53 @@
 
 .delete-btn:hover {
   background-color: #dc2626;
+}
+
+.swal2-popup {
+  width: 420px !important;
+  border-radius: 16px !important;
+  padding: 28px !important;
+  font-family: Arial, sans-serif;
+}
+
+.swal2-html-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+}
+
+.swal2-input,
+.swal2-select {
+  width: 100% !important;
+  margin: 4px 0 !important;
+  padding: 12px !important;
+
+  border-radius: 10px !important;
+  border: 1px solid #e2e8f0 !important;
+
+  background-color: #f8fafc !important;
+  color: #334155 !important;
+
+  font-size: 14px !important;
+  box-sizing: border-box;
+}
+
+.swal2-input::placeholder {
+  color: #94a3b8;
+}
+
+.swal2-input:focus,
+.swal2-select:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+  background-color: #ffffff !important;
+}
+
+.swal2-confirm {
+  background-color: #3b82f6 !important;
+  border-radius: 10px !important;
+}
+
+.swal2-cancel {
+  border-radius: 10px !important;
 }

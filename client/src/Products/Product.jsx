@@ -106,8 +106,8 @@ export default function Product() {
     <div className="Product">
       <div className="header">
         <h4>Products</h4>
+        <button onClick={() => handleShowProductForm()}>Add Product</button>
       </div>
-
       <div className="container">
         <div className="page">
           <Link className="link-da" to="/">
@@ -122,12 +122,8 @@ export default function Product() {
           <Link className="link-in" to="/invoices">
             Invoices
           </Link>
-          <p>Reports</p>
-          <p>Users</p>
         </div>
-
         <div className="body">
-          {/* 📊 Dashboard Summary */}
           <div className="data">
             <div className="total">
               <h4>
@@ -154,14 +150,6 @@ export default function Product() {
               </h5>
             </div>
           </div>
-
-          {/* 🔍 Search + Add Product */}
-          <div className="search">
-            <input type="text" placeholder="Search product..." />
-            <button onClick={() => handleShowProductForm()}>Add Product</button>
-          </div>
-
-          {/* 📋 الجدول */}
           <div className="table-container">
             <table className="products-table">
               <thead>
