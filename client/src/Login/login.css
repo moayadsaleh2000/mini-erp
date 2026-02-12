@@ -14,7 +14,8 @@ body {
 }
 
 .Login {
-  width: 400px;
+  width: 90%;
+  max-width: 400px;
   padding: 30px;
   background-color: #f9f9f9;
   border-radius: 10px;
@@ -89,4 +90,9 @@ body {
 
 .Login .link:hover {
   text-decoration: underline;
+}
+@media (max-width: 500px) {
+  .Login {
+    width: 95% !important;
+  }
 }

@@ -54,7 +54,6 @@ export default function Signup() {
       return;
     }
 
-    // 🔒 تشفير الباسوورد قبل التخزين
     const encryptedPassword = btoa(password);
 
     users.push({

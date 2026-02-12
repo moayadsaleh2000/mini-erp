@@ -9,7 +9,6 @@ export default function Dashboard() {
   const [products, setProducts] = useState([]);
   const [invoices, setInvoices] = useState([]);
 
-  // جلب الفواتير
   useEffect(() => {
     fetch("http://localhost:3000/invoices")
       .then((res) => res.json())
@@ -19,7 +18,6 @@ export default function Dashboard() {
       .catch((err) => console.error("Error fetching invoices:", err));
   }, []);
 
-  // جلب الموظفين
   useEffect(() => {
     fetch("http://localhost:3000/employees")
       .then((res) => res.json())
@@ -29,7 +27,6 @@ export default function Dashboard() {
       .catch((err) => console.error("Error fetching employees:", err));
   }, []);
 
-  // جلب المنتجات
   useEffect(() => {
     fetch("http://localhost:3000/products")
       .then((res) => res.json())
