@@ -14,8 +14,7 @@ body {
 }
 
 .Login {
-  width: 90%;
-  max-width: 400px;
+  width: 500px;
   padding: 30px;
   background-color: #f9f9f9;
   border-radius: 10px;

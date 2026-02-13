@@ -47,6 +47,7 @@ body {
   color: #3b82f6;
   font-size: 20px;
   padding: 5px;
+  border: 1px solid #3b82f6;
   border-radius: 7px;
   width: auto;
 }
@@ -54,10 +55,11 @@ body {
 .profile .a2 {
   display: flex;
   justify-content: center;
-  background: #eff6ff;
+  background: #fff5ef;
   color: #ef4444;
   font-size: 20px;
   padding: 5px 9px;
+  border: 1px solid #ef4444;
   border-radius: 7px;
   width: auto;
 }
@@ -102,12 +104,13 @@ body {
 }
 
 .body {
+  height: 100%;
   margin-left: 9px;
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  gap: 20px;
+  padding: 10px;
+  gap: 8px;
   overflow: hidden;
 }
 
